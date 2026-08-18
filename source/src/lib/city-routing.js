@@ -76,7 +76,7 @@ export function buildBossSearchUrl({ cityCode = '', query = '', baseUrl = 'https
   url.hostname = 'www.zhipin.com';
   if (!/^\/web\/geek\/jobs?$/.test(url.pathname)) url.pathname = '/web/geek/jobs';
   url.search = '';
-  const code = normalizeBossCityCode(cityCode);
+  const code = normalizeBossCityCode(cityCode) || resolveBossCityCode(cityCode);
   if (code) url.searchParams.set('city', code);
   const keyword = String(query || '').trim();
   if (keyword) url.searchParams.set('query', keyword);
